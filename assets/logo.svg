@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <!-- Filter for drop shadow -->
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+    <filter id="textGlow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#2dd4bf" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Tag Circle Background -->
+  <circle cx="250" cy="250" r="235" fill="#bfe5d1"/>
+  
+  <!-- Dashed Border -->
+  <circle cx="250" cy="250" r="225" fill="none" stroke="#7ea894" stroke-width="4" stroke-dasharray="14,10"/>
+  
+  <!-- Small top hole punch -->
+  <circle cx="250" cy="50" r="20" fill="#ffffff" stroke="#9bc2ae" stroke-width="2"/>
+
+  <!-- Center Group with Shadow -->
+  <g filter="url(#shadow)">
+    <!-- Outer Omega Symbol (Black) -->
+    <!-- Center of Omega is at (250, 180) -->
+    <path d="M 150 280 L 225 280 L 225 250 C 205 240 190 215 190 185 C 190 150 217 120 250 120 C 283 120 310 150 310 185 C 310 215 295 240 275 250 L 275 280 L 350 280 L 350 235 C 345 235 340 240 335 240 C 335 240 335 220 335 185 C 335 138 297 100 250 100 C 203 100 165 138 165 185 C 165 220 165 240 165 240 C 160 240 155 235 150 235 Z" fill="#000000"/>
+
+    <!-- Inner Chevrons (Cabo Stripes / Militar Arrows) in Green & Black -->
+    <!-- Top Apex: (250, 125) -->
+    
+    <!-- Top Green Arrow -->
+    <path d="M 250 128 L 305 220 L 285 220 L 250 160 L 215 220 L 195 220 Z" fill="#00a859" stroke="#000000" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Middle Green Arrow -->
+    <path d="M 250 170 L 305 255 L 285 255 L 250 200 L 215 255 L 195 255 Z" fill="#00a859" stroke="#000000" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Bottom Roof / Chevron -->
+    <path d="M 250 210 L 295 280 L 270 280 L 250 245 L 230 280 L 205 280 Z" fill="#000000"/>
+  </g>
+
+  <!-- Typography -->
+  <text x="250" y="340" font-family="'Outfit', 'Inter', sans-serif" font-size="44" font-weight="800" fill="#05150e" text-anchor="middle" letter-spacing="-1" filter="url(#textGlow)">Ômega Achados</text>
+  
+  <text x="250" y="375" font-family="'Inter', sans-serif" font-size="22" font-weight="700" font-style="italic" fill="#2d4036" text-anchor="middle" letter-spacing="-0.5">Achados para todos os gostos.</text>
+</svg>

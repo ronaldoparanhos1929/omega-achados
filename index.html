@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO & Social Meta Tags -->
+  <title>Ômega Achados 🔥 | Achados da Shopee (@omegaachadostops)</title>
+  <meta name="description" content="Ômega Achados (@omegaachadostops) - Achados para todos os gostos! Os melhores produtos, virais e ofertas imperdíveis da Shopee com cupons e frete grátis!">
+  <meta name="keywords" content="omega achados, @omegaachadostops, shopee, achadinhos, promoções, cupons shopee, ofertas, produtos virais">
+  <meta name="author" content="Ômega Achados (@omegaachadostops)">
+
+  <!-- Open Graph / Facebook / WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ômega Achados 🔥 | @omegaachadostops">
+  <meta property="og:description" content="Achados para todos os gostos! Os melhores produtos e promoções da Shopee selecionados a dedo!">
+  <meta property="og:image" content="assets/logo.svg">
+
+  <!-- Favicon -->
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+
+  <!-- Google Fonts: Inter & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- Floating Admin Control Bar (Visible when logged into Admin mode) -->
+  <aside id="adminBar" class="admin-bar">
+    <span class="admin-badge-indicator"><i class="fa-solid fa-lock-open"></i> Painel Ativo</span>
+    <button class="btn-admin-action" onclick="Admin.openAddProductModal()">
+      <i class="fa-solid fa-plus"></i> Novo Produto
+    </button>
+    <button class="btn-admin-action" onclick="Admin.openSyncModal()">
+      <i class="fa-solid fa-cloud-arrow-up"></i> Exportar GitHub
+    </button>
+    <button class="btn-admin-action" onclick="Admin.changePIN()" title="Alterar PIN de Acesso">
+      <i class="fa-solid fa-key"></i> Alterar PIN
+    </button>
+    <button class="btn-admin-action btn-admin-logout" onclick="Admin.logoutAdmin()" title="Sair do modo edição">
+      <i class="fa-solid fa-right-from-bracket"></i>
+    </button>
+  </aside>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-wrapper">
+        <a href="index.html" class="brand-logo">
+          <img src="assets/logo.svg" alt="Ômega Achados Logo" class="brand-logo-img" style="width: 42px; height: 42px; border-radius: 50%;">
+          <span>Ômega Achados<span class="brand-badge">Shopee</span></span>
+        </a>
+
+        <div class="header-actions">
+          <a href="https://instagram.com/omegaachadostops" target="_blank" rel="noopener noreferrer" class="btn-social" title="Siga no Instagram @omegaachadostops">
+            <i class="fa-brands fa-instagram"></i>
+            <span>@omegaachadostops</span>
+          </a>
+          <button id="themeToggle" class="btn-icon" title="Alternar Modo Escuro / Claro">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero / Creator Profile Section -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-banner">
+        <div class="hero-avatar-wrap">
+          <img src="assets/logo.svg" alt="Ômega Achados (@omegaachadostops)" class="hero-avatar" style="background: #bfe5d1; border-color: #00a859;">
+          <div class="hero-verified" title="Perfil Oficial Verificado">
+            <i class="fa-solid fa-check"></i>
+          </div>
+        </div>
+        <h1 class="hero-title">Ômega Achados 🔥</h1>
+        <p class="hero-subtitle"><strong>Achados para todos os gostos.</strong> Os melhores produtos, virais e novidades da Shopee reunidos em um só lugar pelo <strong><a href="https://instagram.com/omegaachadostops" target="_blank" rel="noopener noreferrer" style="color: var(--primary); text-decoration: underline;">@omegaachadostops</a></strong>!</p>
+        
+        <div class="hero-badges">
+          <div class="hero-badge-item">
+            <i class="fa-solid fa-shield-halved"></i> Links Seguros & Oficiais
+          </div>
+          <div class="hero-badge-item">
+            <i class="fa-solid fa-tag"></i> Cupons & Promoções
+          </div>
+          <div class="hero-badge-item">
+            <i class="fa-solid fa-truck-fast"></i> Opções com Frete Grátis
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search & Filter Bar Section -->
+  <section class="filter-section">
+    <div class="container">
+      <div class="filter-bar">
+        <div class="search-and-sort">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" class="search-input" placeholder="Buscar por produto, marca ou palavra-chave..." autocomplete="off">
+            <button id="searchClear" class="search-clear" title="Limpar busca">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          <select id="sortSelect" class="sort-select" title="Ordenar produtos">
+            <option value="recent">✨ Mais recentes</option>
+            <option value="popular">🔥 Mais vendidos</option>
+            <option value="discount">🏷️ Maior desconto</option>
+            <option value="price-asc">💵 Menor preço</option>
+            <option value="price-desc">💰 Maior preço</option>
+          </select>
+        </div>
+
+        <!-- Category Chips -->
+        <div class="category-chips">
+          <button class="category-chip active" data-category="all">
+            <i class="fa-solid fa-border-all"></i> Todos
+          </button>
+          <button class="category-chip" data-category="casa">
+            <i class="fa-solid fa-house"></i> Casa & Cozinha
+          </button>
+          <button class="category-chip" data-category="eletronicos">
+            <i class="fa-solid fa-mobile-screen-button"></i> Eletrônicos
+          </button>
+          <button class="category-chip" data-category="beleza">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Beleza & Make
+          </button>
+          <button class="category-chip" data-category="organizacao">
+            <i class="fa-solid fa-box-open"></i> Organização
+          </button>
+          <button class="category-chip" data-category="utilidades">
+            <i class="fa-solid fa-star"></i> Utilidades
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Main Feed -->
+  <main class="container">
+    <div class="product-count-bar">
+      <span>Exibindo <strong id="productCount" class="product-count-number">0</strong> achadinhos</span>
+    </div>
+
+    <div id="productsGrid" class="product-grid">
+      <!-- Dynamic Products Rendered Here via js/app.js -->
+    </div>
+  </main>
+
+  <!-- Scroll to Top Button -->
+  <button id="scrollTop" class="scroll-top" title="Voltar ao topo">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="brand-logo">
+          <img src="assets/logo.svg" alt="Ômega Achados Logo" style="width: 38px; height: 38px; border-radius: 50%;">
+          <span>Ômega Achados<span class="brand-badge">Shopee</span></span>
+        </div>
+
+        <div class="footer-social-links">
+          <a href="https://instagram.com/omegaachadostops" target="_blank" rel="noopener noreferrer" class="btn-icon" title="Instagram @omegaachadostops">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="btn-icon" title="TikTok">
+            <i class="fa-brands fa-tiktok"></i>
+          </a>
+          <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="btn-icon" title="Canal de Ofertas no Telegram">
+            <i class="fa-brands fa-telegram"></i>
+          </a>
+          <a href="https://whatsapp.com" target="_blank" rel="noopener noreferrer" class="btn-icon" title="Grupo VIP no WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+          </a>
+        </div>
+
+        <p class="footer-disclaimer">
+          ⚠️ Aviso: Os preços, cupons e estoque podem variar de acordo com o vendedor oficial na Shopee. Como participante do Programa de Afiliados da Shopee, recebo uma pequena comissão por compras qualificadas, sem custo adicional para você.
+        </p>
+
+        <div class="footer-bottom">
+          <span>&copy; 2026 Ômega Achados (@omegaachadostops). Hospedado com ❤️ no GitHub Pages.</span>
+          <button class="btn-admin-access" onclick="Admin.requestAdminAccess()">
+            <i class="fa-solid fa-gear"></i> Painel de Gestão
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       MODALS
+       ========================================================================== -->
+
+  <!-- Modal 1: Admin PIN Authentication -->
+  <div id="pinModal" class="modal-overlay">
+    <div class="modal-container" style="max-width: 400px;">
+      <div class="modal-header">
+        <h3 class="modal-title"><i class="fa-solid fa-lock"></i> Acesso Administrativo</h3>
+        <button class="modal-close" onclick="Admin.closeModal('pinModal')">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="pinForm">
+        <div class="modal-body">
+          <p style="font-size: 0.9rem; color: var(--text-muted); text-align: center;">
+            Digite o PIN de segurança para gerenciar produtos (adicionar, editar ou remover):
+          </p>
+          <div class="pin-input-wrap">
+            <input type="password" id="adminPinInput" class="pin-input" maxlength="6" placeholder="••••" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="Admin.closeModal('pinModal')">Cancelar</button>
+          <button type="submit" class="btn-primary">Entrar no Painel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Add / Edit Product -->
+  <div id="productModal" class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 id="productModalTitle" class="modal-title">
+          <i class="fa-solid fa-plus-circle"></i> Adicionar Novo Produto
+        </h3>
+        <button class="modal-close" onclick="Admin.closeModal('productModal')">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="productForm">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group-full">
+              <label class="form-label" for="prodTitle">Título / Nome do Produto *</label>
+              <input type="text" id="prodTitle" class="form-control" placeholder="Ex: Mini Processador Elétrico Portátil USB" required>
+            </div>
+
+            <div class="form-group-full">
+              <label class="form-label" for="prodAffiliateLink">Link de Afiliado da Shopee *</label>
+              <input type="url" id="prodAffiliateLink" class="form-control" placeholder="https://shope.ee/..." required>
+            </div>
+
+            <div>
+              <label class="form-label" for="prodPrice">Preço Promocional (R$) *</label>
+              <input type="number" id="prodPrice" step="0.01" min="0" class="form-control" placeholder="29.90" required>
+            </div>
+
+            <div>
+              <label class="form-label" for="prodOriginalPrice">Preço Original (R$) <small>(opcional)</small></label>
+              <input type="number" id="prodOriginalPrice" step="0.01" min="0" class="form-control" placeholder="59.90">
+            </div>
+
+            <div>
+              <label class="form-label" for="prodDiscount">% Desconto <small>(calculado auto)</small></label>
+              <input type="number" id="prodDiscount" class="form-control" placeholder="50">
+            </div>
+
+            <div>
+              <label class="form-label" for="prodCategory">Categoria</label>
+              <select id="prodCategory" class="form-control">
+                <option value="casa">Casa & Cozinha</option>
+                <option value="eletronicos">Eletrônicos</option>
+                <option value="beleza">Beleza & Make</option>
+                <option value="organizacao">Organização</option>
+                <option value="utilidades">Utilidades</option>
+                <option value="outros">Outros</option>
+              </select>
+            </div>
+
+            <div class="form-group-full">
+              <label class="form-label" for="prodImage">Link da Imagem (URL) ou escolha do computador</label>
+              <input type="url" id="prodImage" class="form-control" placeholder="https://exemplo.com/foto.jpg">
+              <input type="file" id="prodImageFile" accept="image/*" class="form-control" style="margin-top: 0.5rem;">
+              
+              <div class="image-preview-box">
+                <img id="previewImg" class="image-preview-img" alt="Preview da Imagem">
+                <div id="previewPlaceholder" class="image-preview-placeholder">
+                  <i class="fa-regular fa-image"></i>
+                  <span>Pré-visualização da imagem</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="form-label" for="prodBadge">Badge de Destaque <small>(opcional)</small></label>
+              <input type="text" id="prodBadge" class="form-control" placeholder="Ex: Mais Vendido, 50% OFF">
+            </div>
+
+            <div>
+              <label class="form-label" for="prodCoupon">Cupom Disponível <small>(opcional)</small></label>
+              <input type="text" id="prodCoupon" class="form-control" placeholder="Ex: ACHADO10">
+            </div>
+
+            <div>
+              <label class="form-label" for="prodRating">Avaliação (1.0 a 5.0)</label>
+              <input type="number" id="prodRating" step="0.1" min="1" max="5" value="4.9" class="form-control">
+            </div>
+
+            <div>
+              <label class="form-label" for="prodSales">Vendas Aproximadas</label>
+              <input type="number" id="prodSales" value="1200" class="form-control">
+            </div>
+
+            <div class="form-group-full">
+              <label class="form-checkbox-label">
+                <input type="checkbox" id="prodFreeShipping" checked>
+                <span>Exibir selo de Frete Grátis</span>
+              </label>
+            </div>
+
+            <div class="form-group-full">
+              <label class="form-label" for="prodDescription">Descrição Rápida</label>
+              <textarea id="prodDescription" class="form-control" placeholder="Descreva brevemente os benefícios do produto..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="Admin.closeModal('productModal')">Cancelar</button>
+          <button type="submit" class="btn-primary">Salvar Produto</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: Sync & Export for GitHub -->
+  <div id="syncModal" class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title"><i class="fa-solid fa-cloud-arrow-up"></i> Sincronizar com GitHub Pages</h3>
+        <button class="modal-close" onclick="Admin.closeModal('syncModal')">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.95rem; color: var(--text-main); margin-bottom: 0.75rem;">
+          Como o GitHub Pages é uma hospedagem estática gratuita, para que todos os visitantes vejam os novos produtos adicionados, basta atualizar o arquivo <code>data/products.json</code> no seu repositório:
+        </p>
+
+        <ol style="padding-left: 1.25rem; font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1rem;">
+          <li>Clique no botão <strong>"Baixar products.json"</strong> abaixo.</li>
+          <li>Substitua o arquivo baixado dentro da pasta <code>data/</code> do seu projeto.</li>
+          <li>Faça o <code>git push</code> para o seu repositório do GitHub!</li>
+        </ol>
+
+        <div class="code-preview" id="jsonCodePreview"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="Admin.copyCurrentJSON()">
+          <i class="fa-regular fa-copy"></i> Copiar Código JSON
+        </button>
+        <button type="button" class="btn-primary" onclick="Admin.exportForGitHub()">
+          <i class="fa-solid fa-download"></i> Baixar products.json
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
