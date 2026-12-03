@@ -5,7 +5,7 @@
 
 const STORAGE_KEY = 'shopee_deals_products_v1';
 const PIN_KEY = 'shopee_deals_admin_pin';
-const DEFAULT_PIN = '1234';
+const DEFAULT_PIN = '0701';
 
 const Storage = {
   /**
